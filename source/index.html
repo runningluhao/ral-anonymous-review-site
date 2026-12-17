@@ -15,7 +15,11 @@
   <main class="page-shell">
     <header class="hero">
       <p class="kicker">Anonymous review supplementary material</p>
-      <h1>JUMP: Efficient and Asymptotically Optimal Joint Motion and Grasp Planning for Robust Manipulation under Uncertainty</h1>
+      <h1>
+        <span class="title-line">JUMP: Efficient and Asymptotically Optimal</span>
+        <span class="title-line">Joint Motion and Grasp Planning for Robust</span>
+        <span class="title-line">Manipulation under Uncertainty</span>
+      </h1>
       <p class="description">
         This page provides supplementary videos of the paper's real-world robotic
         experiments. The videos demonstrate manipulation planning under scene
@@ -29,7 +33,7 @@
           <p class="eyebrow">Experimental evidence</p>
           <h2 id="gallery-title">Real-World Experiments</h2>
         </div>
-        <p>Filter the complete gallery by scenario, run, environment, or outcome.</p>
+      <p>Filter the complete gallery by scenario, scene, planner, or outcome.</p>
       </div>
 
       <div class="filters" aria-label="Video gallery filters">
@@ -38,11 +42,11 @@
           <select id="scenario-filter"></select>
         </div>
         <div class="filter-field">
-          <label for="run-filter">Run</label>
+          <label for="run-filter">Scene</label>
           <select id="run-filter"></select>
         </div>
         <div class="filter-field">
-          <label for="environment-filter">Environment</label>
+          <label for="environment-filter">Planner</label>
           <select id="environment-filter"></select>
         </div>
         <div class="filter-field">
@@ -50,6 +54,12 @@
           <select id="outcome-filter"></select>
         </div>
       </div>
+
+      <p class="planner-legend">
+        MEAN plans on the mean detected object poses. JUMP plans on 200 sampled
+        joint obstacle-target realizations. JUMP (accurate pose) uses an accurately
+        estimated hammer pose.
+      </p>
 
       <div id="results-summary" class="results-summary" aria-live="polite"></div>
       <div id="video-grid" class="video-grid"></div>

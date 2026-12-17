@@ -24,8 +24,12 @@
     return String(value).replace(/[_-]+/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
   }
 
-  function shortEnvironmentLabel(video) {
-    return (video.environmentLabel || video.environment).replace(" Environment", "");
+  function plannerLabel(environment) {
+    return ({
+      mean: "MEAN",
+      uncertain: "JUMP",
+      accurate: "JUMP (accurate pose)"
+    })[environment] || environment;
   }
 
   function populateEnvironmentFilter() {
@@ -33,8 +37,8 @@
     const select = $("environment-filter");
     const previous = select.value;
     const videos = scenario ? state.videos.filter((video) => video.scenario === scenario) : state.videos;
-    const pairs = new Map(videos.map((video) => [video.environment, shortEnvironmentLabel(video)]));
-    select.innerHTML = option("", "All environments") +
+    const pairs = new Map(videos.map((video) => [video.environment, plannerLabel(video.environment)]));
+    select.innerHTML = option("", "All planners") +
       [...pairs].map(([value, label]) => option(value, label)).join("");
     if (pairs.has(previous)) select.value = previous;
   }
@@ -43,8 +47,8 @@
     const scenarios = new Map(state.videos.map((video) => [video.scenario, video.scenarioLabel]));
     $("scenario-filter").innerHTML = option("", "All scenarios") +
       [...scenarios].map(([value, label]) => option(value, label)).join("");
-    $("run-filter").innerHTML = option("", "All runs") +
-      unique(state.videos.map((video) => video.run)).map((run) => option(run, `Run ${run}`)).join("");
+    $("run-filter").innerHTML = option("", "All scenes") +
+      unique(state.videos.map((video) => video.run)).map((run) => option(run, `Scene ${run}`)).join("");
     $("outcome-filter").innerHTML = option("", "All outcomes") +
       unique(state.videos.map((video) => video.outcome || "unlabeled"))
         .map((outcome) => option(outcome, titleCase(outcome))).join("");
@@ -89,11 +93,11 @@
         </video>
         <div class="video-card-body">
           <div class="video-card-title">
-            ${escapeHtml(video.scenarioLabel || video.scenario)} · Run ${escapeHtml(video.run)}
+            ${escapeHtml(video.scenarioLabel || video.scenario)} · Scene ${escapeHtml(video.run)}
             <span class="status ${outcomeClass}">${escapeHtml(titleCase(outcome))}</span>
           </div>
           <div class="video-card-meta">
-            ${escapeHtml(video.environmentLabel || video.environment)}
+            ${escapeHtml(plannerLabel(video.environment))}
             ${video.caption ? ` · ${escapeHtml(video.caption)}` : ""}
           </div>
         </div>
